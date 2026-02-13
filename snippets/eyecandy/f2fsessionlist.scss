@@ -1,0 +1,51 @@
+/**
+ * Snippet Title: face2face session list
+ * Scope:         global
+ * Goal:          eyecandy
+ * Description:   modify the sessionlist to make it more readable (table padding, …)
+ * Creator:       Robert Sack
+ * Tested on:     moodle 4.3-4.5, Chrome
+ * Usage note:
+ *
+ * @copyright     2026 Robert Sack
+ * @author        Robert Sack
+ * @license       http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+.f2fsessionlist {
+    --hpadding: 0.75rem;
+    --vpadding: 0.5rem;
+    --indent: 0.25rem;
+
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    th {
+        padding: var(--vpadding) var(--hpadding);
+        border-bottom: 2px solid #dee2e6; // Nur untere Linie dicker
+        border-right: 0; // Keine senkrechten Linien
+        text-align: left;
+        background-color: #f8f9fa;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    td {
+        padding:
+            var(--vpadding)
+            calc(var(--hpadding) + var(--indent))
+            var(--vpadding)
+            var(--hpadding);
+        border-bottom: 1px solid #dee2e6; // Nur horizontale Linien
+        border-right: 0; // Keine senkrechten Linien
+        text-align: left;
+    }
+    tbody tr {
+        &:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        &:hover {
+            background-color: #f1f3f5;
+        }
+    }
+}
+

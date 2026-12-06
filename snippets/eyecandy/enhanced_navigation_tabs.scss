@@ -2,9 +2,9 @@
  * Snippet Title: Enhanced navigation tabs
  * Scope:         global
  * Goal:          eyecandy
- * Description:   Improves the visibility of active navigation tabs through subtle surface colours, a distinct outline and shadow. Fills each wrapped row and preserves native mobile navigation. Supports light and dark colour modes.
+ * Description:   Improves the visibility of active navigation tabs through subtle surface colours, a distinct outline and shadow. Sizes the tab bar to its labels and fills each row when tabs wrap. Preserves native mobile navigation. Supports light and dark colour modes.
  * Creator:       Alexander Brehm
- * Tested on:     Standalone CSS preview in Chromium 144; Moodle 5.3 integration and cross-browser testing pending.
+ * Tested on:     Moodle 5.3 in Chrome, Firefox and Safari.
  * Usage note:    Intended for Moodle 5.3 and Bootstrap-based themes. Applies from the md breakpoint. Balanced wrapping is progressive enhancement.
  *
  * @copyright     2026 Alexander Brehm
@@ -29,7 +29,9 @@
             --tab-shadow: 0 -2px 5px rgba(0, 0, 0, .45);
         }
 
-        // Fill each row; balance the wrapping where supported.
+        // Keep short tab bars compact and wrap longer ones within the available space.
+        inline-size: fit-content;
+        max-inline-size: 100%;
         flex-wrap: wrap;
         align-items: stretch;
         gap: 0;

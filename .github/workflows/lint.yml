@@ -27,4 +27,4 @@ jobs:
 
       - name: Run SCSS Linting
         run: |
-          grunt stylelint:scss
+          npm run lint

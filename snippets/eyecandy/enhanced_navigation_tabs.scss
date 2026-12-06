@@ -1,0 +1,116 @@
+/**
+ * Snippet Title: Enhanced navigation tabs
+ * Scope:         global
+ * Goal:          eyecandy
+ * Description:   Improves the visibility of active navigation tabs through subtle surface colours, a distinct outline and shadow. Fills each wrapped row and preserves native mobile navigation. Supports light and dark colour modes.
+ * Creator:       Alexander Brehm
+ * Tested on:     Standalone CSS preview in Chromium 144; Moodle 5.3 integration and cross-browser testing pending.
+ * Usage note:    Intended for Moodle 5.3 and Bootstrap-based themes. Applies from the md breakpoint. Balanced wrapping is progressive enhancement.
+ *
+ * @copyright     2026 Alexander Brehm
+ * @author        Alexander Brehm
+ * @license       http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+@include media-breakpoint-up(md) {
+    .nav-tabs:not(.more-nav):not(.flex-column):not(:has(.dropdown-menu)) {
+        --tab-surface: var(--#{$prefix}body-bg);
+        --tab-text: var(--#{$prefix}body-color);
+        --tab-active-bg: var(--tab-surface);
+        --tab-inactive-bg: color-mix(in srgb, var(--tab-surface) 94%, var(--tab-text));
+        --tab-border: color-mix(in srgb, var(--tab-surface) 86%, var(--tab-text));
+        --tab-active-border: color-mix(in srgb, var(--tab-surface) 35%, var(--tab-text));
+        --tab-shadow: 0 -2px 5px rgba(0, 0, 0, .17);
+
+        [data-bs-theme="dark"] & {
+            --tab-inactive-bg: color-mix(in srgb, var(--tab-surface) 82%, black);
+            // Raise the selected surface above the dark page and recessed tabs.
+            --tab-active-bg: color-mix(in srgb, var(--tab-surface) 88%, var(--tab-text));
+            --tab-shadow: 0 -2px 5px rgba(0, 0, 0, .45);
+        }
+
+        // Fill each row; balance the wrapping where supported.
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: 0;
+        border-bottom: 0;
+
+        @supports (flex-wrap: wrap balance) {
+            flex-wrap: wrap balance;
+        }
+
+        > .nav-item,
+        > .nav-link {
+            flex: 1 1 auto;
+            min-inline-size: 0;
+            margin: 0;
+        }
+
+        > .nav-item {
+            display: flex;
+
+            > .nav-link {
+                flex: 1 1 auto;
+                min-inline-size: 0;
+            }
+        }
+
+        > .nav-item > .nav-link,
+        > .nav-link {
+            position: relative;
+            margin: 0;
+            padding: .65rem 1rem;
+            text-align: center;
+            overflow-wrap: anywhere;
+            color: var(--tab-text);
+            background-color: var(--tab-inactive-bg);
+            border: 1px solid var(--tab-border);
+            border-radius: 0;
+            box-shadow: none;
+
+            &:hover:not(:is(.active, .disabled, :disabled, [aria-selected="true"], [aria-current="page"], [aria-disabled="true"])) {
+                color: var(--tab-text);
+                background-color: color-mix(in srgb, var(--tab-surface) 50%, var(--tab-inactive-bg));
+                border-color: var(--tab-border);
+            }
+
+            &.active,
+            &[aria-selected="true"],
+            &[aria-current="page"] {
+                z-index: 1;
+                color: var(--tab-text);
+                background-color: var(--tab-active-bg);
+                border-color: var(--tab-active-border);
+                border-bottom-color: var(--tab-active-bg);
+                border-radius: 4px 4px 0 0;
+                box-shadow: var(--tab-shadow);
+            }
+
+            &:focus-visible {
+                z-index: 2;
+                outline: 2px solid currentColor;
+                outline-offset: -4px;
+            }
+
+            &.disabled,
+            &:disabled,
+            &[aria-disabled="true"] {
+                color: var(--#{$prefix}secondary-color);
+            }
+
+            @media (forced-colors: active) {
+                &.active,
+                &[aria-selected="true"],
+                &[aria-current="page"] {
+                    outline: 2px solid Highlight;
+                    outline-offset: -3px;
+                }
+
+                &:focus-visible {
+                    outline: 2px dashed CanvasText;
+                    outline-offset: -5px;
+                }
+            }
+        }
+    }
+}
